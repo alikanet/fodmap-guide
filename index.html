@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FODMAP Food Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference: calm, practical, kitchen-friendly
+   IDEA the laminated traffic-light chart a dietitian hands you to pin on the fridge
+   PICTURE the FODMAP acronym as six big letter tiles that filter the chart, then the chart itself
+   COLOUR oxford light: cream ground, charcoal ink, brown accent; low / limit / high in the yes / partial / no tokens
+   TYPE Schibsted Grotesk 800 for display, 400 to 600 for text; Onest for Russian (Cyrillic)
+   LAYOUT laptop: title and intro across, tile row, sticky filters, three-column chart; phone: tiles as rows, columns stack */
+:root{color-scheme:light;
+  --bg:#efe9db;--surface:#f8f4ea;--row-alt:#f1ece0;--rule:#d8cfbc;--rule-soft:#e6dfcf;
+  --ink:#292b31;--muted:#6f6a60;--accent:#8f7248;--accent-hover:#6f5735;
+  --yes-bg:#dfe5d3;--yes-fg:#4d5c3f;--partial-bg:#f3e9bd;--partial-fg:#6b5a1e;--no-bg:#f6d3cc;--no-fg:#9a3a2c;
+  --chip-bg:#e6dfcf;--chip-fg:#4a463f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html[lang=ru] body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.langrow{display:flex;justify-content:flex-end;margin-bottom:clamp(14px,2vw,22px)}
+.lang button{padding:0 16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px 56px;align-items:end}
+.top p{max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:12px;font-weight:600}
+.links a{padding-block:6px}
+.acro{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1.2fr)) minmax(0,.55fr) minmax(0,1.2fr);gap:10px;margin-top:clamp(22px,3vw,34px)}
+.t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:left}
+.t b{font-size:clamp(44px,5vw,64px);line-height:1;font-weight:800;letter-spacing:-.03em;font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.t span{font-weight:700;margin-top:8px;hyphens:auto;max-width:100%}
+.t small{font-size:14px;color:var(--muted);line-height:1.35}
+.t em{font-style:normal;font-size:13px;font-weight:600;color:var(--no-fg);margin-top:auto;padding-top:10px}
+.t.st{background:transparent;border-style:dashed}
+.t.st b{color:var(--muted)}
+button.t{cursor:pointer;transition:border-color .15s}
+button.t:hover{border-color:var(--accent)}
+button.t[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+button.t[aria-pressed=true] b{color:var(--accent)}
+.bar{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--rule);padding:10px max(5vw,16px)}
+.bar .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.srch{flex:1 1 260px;position:relative}
+.srch svg{position:absolute;left:13px;top:13px;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
+input,select{height:44px;font:inherit;font-size:16px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink)}
+.srch input{width:100%;padding:0 14px 0 40px}
+select{padding:0 12px;cursor:pointer}
+.seg{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{height:42px;padding:0 14px;border:0;background:none;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:7px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
+.dot.l{background:var(--yes-bg);box-shadow:inset 0 0 0 2px var(--yes-fg)}
+.dot.m{background:var(--partial-bg);box-shadow:inset 0 0 0 2px var(--partial-fg)}
+.dot.h{background:var(--no-bg);box-shadow:inset 0 0 0 2px var(--no-fg)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--muted)}
+.gchip{height:32px;border:1px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--accent);font:inherit;font-size:14px;font-weight:600;padding:0 12px;cursor:pointer}
+.linkbtn{min-height:44px;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 4px}
+.linkbtn:hover{color:var(--accent-hover)}
+@media(min-width:760px){.bar{position:sticky;top:0;z-index:5}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--muted);margin-bottom:6px}
+.legend>span{display:block}
+.legend .dot{vertical-align:-1px;margin-right:7px}
+.legend b{color:var(--ink);margin-right:7px}
+.cat{padding-block:22px;border-top:1px solid var(--rule)}
+.cat:first-child{border-top:0}
+.cat h3{margin-bottom:12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cols.n1{grid-template-columns:1fr}
+.cols.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols.n3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+.col{border-radius:12px;padding:12px 16px 8px}
+.col.l{background:color-mix(in srgb,var(--yes-bg) 62%,var(--surface))}
+.col.m{background:color-mix(in srgb,var(--partial-bg) 55%,var(--surface))}
+.col.h{background:color-mix(in srgb,var(--no-bg) 55%,var(--surface))}
+.col h4{margin:0 0 4px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.col.l h4{color:var(--yes-fg)}
+.col.m h4{color:var(--partial-fg)}
+.col.h h4{color:var(--no-fg)}
+.col ul{list-style:none;margin:0;padding:0;columns:auto 145px;column-gap:18px}
+.col li{break-inside:avoid;display:flex;flex-direction:column;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 11%,transparent)}
+.col li b{font-weight:600}
+.sv{font-size:14px;color:var(--muted);line-height:1.35}
+.gs{font-size:13px;font-weight:600;line-height:1.35}
+.col.m .gs{color:var(--partial-fg)}
+.col.h .gs{color:var(--no-fg)}
+.none{margin:4px 0 10px;font-size:14px;color:var(--muted)}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+@media(max-width:640px){.cols.n2,.cols.n3{grid-template-columns:1fr}}
+.sec{border-top:1px solid var(--rule)}
+.lede{color:var(--muted);max-width:64ch;margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px 18px 18px}
+.card svg{display:block;width:100%;height:100px;margin-bottom:10px}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted)}
+.foot{margin-top:16px;max-width:72ch}
+.tw{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--rule-soft)}
+thead th{border-top:0;background:var(--row-alt);font-size:14px;font-weight:600;color:var(--muted)}
+tbody tr:nth-child(even){background:var(--row-alt)}
+.swap td:first-child{font-weight:700;white-space:nowrap}
+.swap td:last-child{color:var(--muted)}
+.tl{display:flex;height:58px;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+.tl div{display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
+.p1{flex:2;background:var(--no-bg);color:var(--no-fg)}
+.p1b{flex:4;background:repeating-linear-gradient(135deg,var(--no-bg) 0 7px,color-mix(in srgb,var(--no-bg) 45%,var(--surface)) 7px 14px)}
+.p2{flex:8;background:var(--partial-bg);color:var(--partial-fg)}
+.p3{flex:8;background:linear-gradient(90deg,var(--yes-bg) 55%,color-mix(in srgb,var(--yes-bg) 15%,var(--bg)));color:var(--yes-fg)}
+.ticks{position:relative;height:24px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:4px;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:none;left:auto!important;right:0}
+.phases{display:grid;grid-template-columns:6fr 8fr 8fr;gap:24px;margin-top:18px}
+.phases h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.phases p{color:var(--muted)}
+.ph-w{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.track td select{width:100%;max-width:200px}
+.track td input{width:100%;padding:0 10px;min-width:140px}
+.track .dose{white-space:nowrap;font-variant-numeric:tabular-nums}
+.res-ok{background:var(--yes-bg);color:var(--yes-fg);border-color:var(--yes-fg)}
+.res-some{background:var(--partial-bg);color:var(--partial-fg);border-color:var(--partial-fg)}
+.res-trig{background:var(--no-bg);color:var(--no-fg);border-color:var(--no-fg)}
+.trow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:12px;font-size:14px;color:var(--muted)}
+.prog{font-weight:700;color:var(--ink)}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.chip{display:inline-block;background:var(--chip-bg);color:var(--chip-fg);border-radius:999px;padding:3px 11px;font-size:14px;margin:0 6px 7px 0}
+.lab h3{margin-bottom:10px}
+.lab .card p{font-size:14px;margin-top:4px}
+footer{background:var(--surface);border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+footer p{max-width:80ch}
+footer p+p{margin-top:8px}
+@media(max-width:960px){.acro{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.phases{grid-template-columns:1fr;gap:16px}.tl div{font-size:0;padding:0}
+  table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-top:1px solid var(--rule-soft)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--muted);text-align:left;white-space:nowrap}.swap td:first-child{white-space:normal}.swap.stack td{display:block;text-align:left}.swap.stack td::before{display:block;font-size:13px}.track td select,.track td input{max-width:60%}}
+@media(max-width:560px){.acro{grid-template-columns:1fr;gap:6px}.t{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:12px;align-items:center;padding:10px 14px}.t b{grid-row:span 3;font-size:40px}.t span{margin:0}.t em{padding-top:2px}.srch{flex-basis:100%}.bar .seg{width:100%}.bar .seg button{flex:1 1 auto;justify-content:center;padding:0 8px}.bar .seg .dot{display:none}select{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <div class="langrow"><div class="seg lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="ru" lang="ru" aria-pressed="false">Русский</button></div></div>
+    <div class="top">
+      <h1 data-t="h1">FODMAP food guide</h1>
+      <div>
+        <p data-t="intro">Which everyday foods are low, which are fine only in a small serve, and which to swap out while you find your triggers. Tap a letter to see the foods in that group.</p>
+        <nav class="links" data-ta="navA" aria-label="Sections"><a href="#chart" data-t="nav1">Food chart</a><a href="#why" data-t="nav2">Why it works</a><a href="#swaps" data-t="nav3">Swaps</a><a href="#phases" data-t="nav4">The three phases</a><a href="#tracker" data-t="nav5">Tracker</a><a href="#labels" data-t="nav6">Labels</a></nav>
+      </div>
+    </div>
+    <div class="acro" role="group" data-ta="grpA" aria-label="Filter by FODMAP group">
+      <div class="t st"><b>F</b><span data-t="fT">Fermentable</span><small data-t="fS">Gut bacteria ferment them into gas</small></div>
+      <button class="t" id="gO" data-g="O" aria-pressed="false"><b>O</b><span data-t="oT">Oligosaccharides</span><small data-t="oS">Fructans and GOS: wheat, onion, garlic, beans</small><em id="cO"></em></button>
+      <button class="t" id="gD" data-g="D" aria-pressed="false"><b>D</b><span data-t="dT">Disaccharides</span><small data-t="dS">Lactose: milk, yogurt, soft cheese</small><em id="cD"></em></button>
+      <button class="t" id="gM" data-g="M" aria-pressed="false"><b>M</b><span data-t="mT">Monosaccharides</span><small data-t="mS">Excess fructose: honey, apple, mango</small><em id="cM"></em></button>
+      <div class="t st"><b>A</b><span data-t="aT">And</span></div>
+      <button class="t" id="gP" data-g="P" aria-pressed="false"><b>P</b><span data-t="pT">Polyols</span><small data-t="pS">Sorbitol and mannitol: stone fruit, mushrooms, sugar-free gum</small><em id="cP"></em></button>
+    </div>
+  </div>
+</header>
+
+<div class="bar" id="chart">
+  <div class="in">
+    <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" data-tp="srchP" data-ta="srchA" placeholder="Search a food, e.g. oats, capsicum" aria-label="Search foods" autocomplete="off"></label>
+    <select id="cat" data-ta="catA" aria-label="Food type"></select>
+    <div class="seg lv" role="group" data-ta="lvlA" aria-label="FODMAP level">
+      <button type="button" data-s="all" aria-pressed="true" data-t="all">All</button>
+      <button type="button" data-s="l" aria-pressed="false"><i class="dot l"></i><span data-t="lvlL">Low</span></button>
+      <button type="button" data-s="m" aria-pressed="false"><i class="dot m"></i><span data-t="lvlM">Limit</span></button>
+      <button type="button" data-s="h" aria-pressed="false"><i class="dot h"></i><span data-t="lvlH">High</span></button>
+    </div>
+    <div class="meta"><span id="count"></span><span id="gwrap"></span><button class="linkbtn" id="reset" type="button" data-t="reset">Clear filters</button></div>
+  </div>
+</div>
+
+<main>
+<section class="band" style="padding-top:20px">
+  <div class="in">
+    <p class="legend"><span><i class="dot l"></i><b data-t="lvlL">Low</b><span data-t="legL">fine at a normal serve, or the serve shown</span></span><span><i class="dot m"></i><b data-t="lvlM">Limit</b><span data-t="legM">low only at the small serve shown</span></span><span><i class="dot h"></i><b data-t="lvlH">High</b><span data-t="legH">swap out while you eliminate</span></span></p>
+    <div id="out"></div>
+  </div>
+</section>
+
+<section class="band sec" id="why">
+  <div class="in">
+    <h2 data-t="whyH">Undigested carbs pull in water, then turn into gas</h2>
+    <p class="lede" data-t="whyP">FODMAPs are short-chain carbohydrates. They aren't harmful, and many feed good gut bacteria, but a sensitive gut reacts to what they do on the way through.</p>
+    <div class="steps">
+      <div class="card">
+        <svg viewBox="0 0 200 100" aria-hidden="true"><rect x="6" y="40" width="188" height="38" rx="19" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="2"/><g fill="var(--muted)" opacity=".45"><circle cx="46" cy="20" r="6"/><circle cx="76" cy="12" r="6"/></g><path d="M46 38V28M76 38V20" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3" opacity=".6"/><g fill="var(--accent)"><circle cx="104" cy="59" r="7"/><circle cx="128" cy="52" r="7"/><circle cx="150" cy="65" r="7"/></g><path d="M166 59h18m-7-7 7 7-7 7" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 data-t="c1h">They slip past</h3>
+        <p data-t="c1p">The small intestine absorbs most sugars. FODMAPs are absorbed poorly, so many travel on through.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 200 100" aria-hidden="true"><defs><path id="dp" d="M0-13C5-5 9 0 9 5a9 9 0 0 1-18 0c0-5 4-10 9-18z"/></defs><rect x="6" y="46" width="188" height="38" rx="19" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="2"/><g fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"><use href="#dp" x="40" y="20"/><use href="#dp" x="84" y="14"/><use href="#dp" x="128" y="22"/><use href="#dp" x="166" y="12"/><use href="#dp" x="64" y="64"/><use href="#dp" x="110" y="66"/><use href="#dp" x="150" y="64"/></g></svg>
+        <h3 data-t="c2h">They draw in water</h3>
+        <p data-t="c2p">Unabsorbed sugars pull water into the bowel, which can mean urgency and loose stools.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 200 100" aria-hidden="true"><rect x="6" y="16" width="188" height="76" rx="34" fill="var(--rule-soft)" stroke="var(--rule)" stroke-width="2"/><g fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"><circle cx="52" cy="50" r="16"/><circle cx="92" cy="40" r="11"/><circle cx="124" cy="60" r="19"/><circle cx="160" cy="42" r="9"/><circle cx="80" cy="70" r="7"/></g><g fill="var(--muted)"><rect x="28" y="70" width="10" height="5" rx="2.5"/><rect x="150" y="68" width="10" height="5" rx="2.5"/><rect x="100" y="24" width="10" height="5" rx="2.5"/></g></svg>
+        <h3 data-t="c3h">Bacteria ferment them</h3>
+        <p data-t="c3p">In the large intestine, gut bacteria ferment them into gas. The stretch shows up as bloating, pain and wind.</p>
+      </div>
+    </div>
+    <p class="foot" data-t="whyF">The diet doesn't remove FODMAPs for good. It finds which groups bother you, and how much of each you can handle.</p>
+  </div>
+</section>
+
+<section class="band sec" id="swaps">
+  <div class="in">
+    <h2 data-t="swH">Most high foods have an easy swap</h2>
+    <p class="lede" data-t="swP">Flavour is the hardest part to replace. These cover the foods people miss most.</p>
+    <div class="tw"><table class="stack swap"><thead><tr><th data-t="thI">Instead of</th><th data-t="thT">Try</th><th data-t="thW">Why it works</th></tr></thead><tbody id="swapb"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band sec" id="phases">
+  <div class="in">
+    <h2 data-t="phH">It's a three-step test, not a diet for life</h2>
+    <p class="lede" data-t="phP">Strict elimination is short. Most of the work is bringing foods back.</p>
+    <div class="tl" aria-hidden="true"><div class="p1" data-t="bE">Eliminate</div><div class="p1b"></div><div class="p2" data-t="bR">Reintroduce</div><div class="p3" data-t="bP">Personalise</div></div>
+    <div class="ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:9.09%">2</span><span style="left:27.27%">6</span><span style="left:63.64%">14</span><span data-t="wk">weeks, roughly</span></div>
+    <div class="phases">
+      <div><h3><i class="dot h"></i><span data-t="bE">Eliminate</span></h3><p class="ph-w" data-t="eW">2 to 6 weeks</p><p data-t="eP">Swap high FODMAP foods for low ones and keep to the serves on the chart. If nothing has improved by six weeks, stop and talk to your doctor or dietitian.</p></div>
+      <div><h3><i class="dot m"></i><span data-t="bR">Reintroduce</span></h3><p class="ph-w" data-t="rW">About 6 to 8 weeks</p><p data-t="rP">Test one group at a time over three days, raising the amount each day. Stay low FODMAP otherwise, and leave two or three symptom-free days between tests.</p></div>
+      <div><h3><i class="dot l"></i><span data-t="bP">Personalise</span></h3><p class="ph-w" data-t="pW">Ongoing</p><p data-t="pP">Bring back everything you tolerated, and limit only your triggers at the amount that suits you. A varied diet feeds a healthier gut, so cut as little as you can.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="tracker">
+  <div class="in">
+    <h2 data-t="trH">Reintroduce one group at a time and log what happens</h2>
+    <p class="lede" data-t="trP">Example doses for each challenge. If your dietitian gave you a plan, use theirs. Stop a test once symptoms are clear: the dose before is your current limit.</p>
+    <div class="tw"><table class="stack track"><thead><tr><th data-t="thG">Group</th><th data-t="thF">Test food</th><th data-t="thD1">Day 1</th><th data-t="thD2">Day 2</th><th data-t="thD3">Day 3</th><th data-t="thR">Result</th><th data-t="thN">Notes</th></tr></thead><tbody id="trackb"></tbody></table></div>
+    <div class="trow"><span><span class="prog" id="prog"></span> <span data-t="saved">Saved in this browser only.</span></span><button class="linkbtn" id="tclear" type="button" data-t="tclear">Clear tracker</button></div>
+  </div>
+</section>
+
+<section class="band sec" id="labels">
+  <div class="in">
+    <h2 data-t="labH">Packaged foods hide FODMAPs under other names</h2>
+    <p class="lede" data-t="labP">Ingredients are listed by weight, so one near the end is less of a worry than one near the start.</p>
+    <div class="lab" id="labb"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <p data-t="foot1">Serves follow Monash University's published testing (the team that developed the diet) and are approximate. Foods get retested and serves change, so check the <a href="https://www.monashfodmap.com/">Monash FODMAP app</a> for the latest. A blank serve means it was low at a normal portion.</p>
+    <p data-t="foot2">General information, not medical advice. Confirm IBS with a doctor before starting, and a dietitian trained in FODMAPs makes the diet easier and safer.</p>
+  </div>
+</footer>
+
+<script>
+{
+const TX={
+en:{title:'FODMAP Food Guide',h1:'FODMAP food guide',
+intro:'Which everyday foods are low, which are fine only in a small serve, and which to swap out while you find your triggers. Tap a letter to see the foods in that group.',
+navA:'Sections',nav1:'Food chart',nav2:'Why it works',nav3:'Swaps',nav4:'The three phases',nav5:'Tracker',nav6:'Labels',grpA:'Filter by FODMAP group',
+fT:'Fermentable',fS:'Gut bacteria ferment them into gas',oT:'Oligosaccharides',oS:'Fructans and GOS: wheat, onion, garlic, beans',dT:'Disaccharides',dS:'Lactose: milk, yogurt, soft cheese',
+mT:'Monosaccharides',mS:'Excess fructose: honey, apple, mango',aT:'And',pT:'Polyols',pS:'Sorbitol and mannitol: stone fruit, mushrooms, sugar-free gum',
+srchP:'Search a food, e.g. oats, capsicum',srchA:'Search foods',catA:'Food type',catAll:'All food types',lvlA:'FODMAP level',all:'All',lvlL:'Low',lvlM:'Limit',lvlH:'High',reset:'Clear filters',
+legL:'fine at a normal serve, or the serve shown',legM:'low only at the small serve shown',legH:'swap out while you eliminate',none:'None listed',
+whyH:'Undigested carbs pull in water, then turn into gas',
+whyP:"FODMAPs are short-chain carbohydrates. They aren't harmful, and many feed good gut bacteria, but a sensitive gut reacts to what they do on the way through.",
+c1h:'They slip past',c1p:'The small intestine absorbs most sugars. FODMAPs are absorbed poorly, so many travel on through.',
+c2h:'They draw in water',c2p:'Unabsorbed sugars pull water into the bowel, which can mean urgency and loose stools.',
+c3h:'Bacteria ferment them',c3p:'In the large intestine, gut bacteria ferment them into gas. The stretch shows up as bloating, pain and wind.',
+whyF:"The diet doesn't remove FODMAPs for good. It finds which groups bother you, and how much of each you can handle.",
+swH:'Most high foods have an easy swap',swP:'Flavour is the hardest part to replace. These cover the foods people miss most.',thI:'Instead of',thT:'Try',thW:'Why it works',
+phH:"It's a three-step test, not a diet for life",phP:'Strict elimination is short. Most of the work is bringing foods back.',bE:'Eliminate',bR:'Reintroduce',bP:'Personalise',wk:'weeks, roughly',
+eW:'2 to 6 weeks',eP:'Swap high FODMAP foods for low ones and keep to the serves on the chart. If nothing has improved by six weeks, stop and talk to your doctor or dietitian.',
+rW:'About 6 to 8 weeks',rP:'Test one group at a time over three days, raising the amount each day. Stay low FODMAP otherwise, and leave two or three symptom-free days between tests.',
+pW:'Ongoing',pP:'Bring back everything you tolerated, and limit only your triggers at the amount that suits you. A varied diet feeds a healthier gut, so cut as little as you can.',
+trH:'Reintroduce one group at a time and log what happens',
+trP:"Example doses for each challenge. If your dietitian gave you a plan, use theirs. Stop a test once symptoms are clear: the dose before is your current limit.",
+thG:'Group',thF:'Test food',thD1:'Day 1',thD2:'Day 2',thD3:'Day 3',thR:'Result',thN:'Notes',notesP:'Symptoms, timing',saved:'Saved in this browser only.',tclear:'Clear tracker',tagain:'Click again to clear',
+labH:'Packaged foods hide FODMAPs under other names',labP:'Ingredients are listed by weight, so one near the end is less of a worry than one near the start.',
+foot1:"Serves follow Monash University's published testing (the team that developed the diet) and are approximate. Foods get retested and serves change, so check the <a href=\"https://www.monashfodmap.com/\">Monash FODMAP app</a> for the latest. A blank serve means it was low at a normal portion.",
+foot2:'General information, not medical advice. Confirm IBS with a doctor before starting, and a dietitian trained in FODMAPs makes the diet easier and safer.'},
+ru:{title:'Гид по FODMAP',h1:'Гид по продуктам FODMAP',
+intro:'Какие привычные продукты бедны FODMAP, какие допустимы только небольшой порцией, а какие стоит заменить, пока вы ищете свои триггеры. Нажмите на букву, чтобы увидеть продукты этой группы.',
+navA:'Разделы',nav1:'Таблица продуктов',nav2:'Как это работает',nav3:'Замены',nav4:'Три этапа',nav5:'Дневник',nav6:'Этикетки',grpA:'Фильтр по группе FODMAP',
+fT:'Ферментируемые',fS:'Кишечные бактерии сбраживают их с образованием газа',oT:'Олигосахариды',oS:'Фруктаны и ГОС: пшеница, лук, чеснок, бобовые',dT:'Дисахариды',dS:'Лактоза: молоко, йогурт, мягкие сыры',
+mT:'Моносахариды',mS:'Избыток фруктозы: мёд, яблоки, манго',aT:'И (англ. And)',pT:'Полиолы',pS:'Сорбит и маннит: косточковые фрукты, грибы, жвачка без сахара',
+srchP:'Найти продукт, например: овсянка, перец',srchA:'Поиск продуктов',catA:'Категория',catAll:'Все категории',lvlA:'Уровень FODMAP',all:'Все',lvlL:'Низкий',lvlM:'Ограничить',lvlH:'Высокий',reset:'Сбросить фильтры',
+legL:'можно обычной порцией или указанной',legM:'безопасно только в указанной небольшой порции',legH:'замените на время исключения',none:'Нет в списке',
+whyH:'Непереваренные углеводы притягивают воду и превращаются в газ',
+whyP:'К FODMAP относятся короткоцепочечные углеводы. Они не вредны, и многие питают полезные бактерии, но чувствительный кишечник реагирует на то, что они делают по пути.',
+c1h:'Они не всасываются',c1p:'Тонкий кишечник усваивает большинство сахаров. FODMAP всасываются плохо, поэтому многие из них проходят дальше.',
+c2h:'Они притягивают воду',c2p:'Невсосавшиеся сахара притягивают воду в кишечник, что может вызывать срочные позывы и жидкий стул.',
+c3h:'Бактерии их сбраживают',c3p:'В толстом кишечнике бактерии сбраживают их с образованием газа. Растяжение кишки ощущается как вздутие, боль и метеоризм.',
+whyF:'Диета не исключает FODMAP навсегда. Она помогает понять, какие группы вам мешают и сколько каждой из них вы переносите.',
+swH:'Почти у каждого продукта с высоким FODMAP есть простая замена',swP:'Сложнее всего заменить вкус. Вот замены для продуктов, по которым скучают чаще всего.',thI:'Вместо',thT:'Попробуйте',thW:'Почему это работает',
+phH:'Это проверка в три этапа, а не диета на всю жизнь',phP:'Строгое исключение длится недолго. Основная работа состоит в том, чтобы вернуть продукты.',bE:'Исключение',bR:'Возвращение',bP:'Персонализация',wk:'недели, примерно',
+eW:'От 2 до 6 недель',eP:'Замените продукты с высоким FODMAP на продукты с низким и соблюдайте порции из таблицы. Если за шесть недель улучшения нет, прекратите диету и обратитесь к врачу или диетологу.',
+rW:'Примерно от 6 до 8 недель',rP:'Проверяйте по одной группе в течение трёх дней, каждый день увеличивая порцию. В остальном держитесь низкого FODMAP и делайте два-три дня без симптомов между проверками.',
+pW:'Постоянно',pP:'Верните всё, что хорошо переносите, и ограничивайте только свои триггеры в подходящем вам количестве. Разнообразное питание поддерживает здоровье кишечника, поэтому исключайте как можно меньше.',
+trH:'Возвращайте по одной группе и записывайте результат',
+trP:'Примерные дозы для каждой проверки. Если диетолог дал вам свой план, следуйте ему. Прекратите проверку, как только симптомы станут явными: предыдущая доза и есть ваш текущий предел.',
+thG:'Группа',thF:'Продукт',thD1:'День 1',thD2:'День 2',thD3:'День 3',thR:'Результат',thN:'Заметки',notesP:'Симптомы, время',saved:'Сохраняется только в этом браузере.',tclear:'Очистить дневник',tagain:'Нажмите ещё раз',
+labH:'В упакованных продуктах FODMAP прячутся под другими названиями',labP:'Ингредиенты перечислены по убыванию веса, поэтому компонент в конце списка беспокоит меньше, чем в начале.',
+foot1:'Порции основаны на опубликованных исследованиях Университета Монаша (команды, которая разработала диету) и приблизительны. Продукты перепроверяют, и порции меняются, поэтому актуальные данные смотрите в <a href="https://www.monashfodmap.com/">приложении Monash FODMAP</a>. Если порция не указана, продукт низкий в обычной порции. Стакан здесь равен американской чашке, около 240 мл.',
+foot2:'Это общая информация, а не медицинская рекомендация. Перед началом подтвердите диагноз СРК у врача; с диетологом, который знает FODMAP, диета проще и безопаснее.'}
+};
+const GL={en:{fruc:'fructans',gos:'GOS',lac:'lactose',fru:'excess fructose',sor:'sorbitol',man:'mannitol',pol:'polyols'},
+ru:{fruc:'фруктаны',gos:'ГОС',lac:'лактоза',fru:'избыток фруктозы',sor:'сорбит',man:'маннит',pol:'полиолы'}};
+const GN={en:{O:'fructans or GOS',D:'lactose',M:'excess fructose',P:'polyols'},ru:{O:'фруктаны или ГОС',D:'лактоза',M:'избыток фруктозы',P:'полиолы'}};
+const GRP={O:['fruc','gos'],D:['lac'],M:['fru'],P:['sor','man','pol']};
+const CATS=[['veg','Vegetables','Овощи'],['fruit','Fruit','Фрукты и ягоды'],['grain','Grains and bread','Крупы и хлеб'],['leg','Beans, lentils and soy','Бобовые и соя'],['dairy','Dairy and alternatives','Молочное и замены'],['protein','Meat, fish and eggs','Мясо, рыба и яйца'],['nuts','Nuts and seeds','Орехи и семена'],['sweet','Sweeteners and additives','Подсластители и добавки'],['drink','Drinks','Напитки'],['flavour','Sauces, herbs and flavour','Соусы, травы и специи']];
+// [English, Russian, category, level, serve (en), serve (ru), FODMAP groups, extra search words]
+const F=[
+['Carrot','Морковь','veg','l','','',[]],['Cucumber','Огурец','veg','l','','',[]],['Potato','Картофель','veg','l','','',[]],
+['Lettuce','Листовой салат','veg','l','','',[],'rocket arugula iceberg cos руккола айсберг романо'],['Baby spinach','Молодой шпинат','veg','l','','',[]],
+['Kale','Капуста кейл','veg','l','','',[]],['Bok choy','Бок-чой','veg','l','','',[],'pak choi пак-чой'],['Eggplant','Баклажан','veg','l','1 cup','1 стакан',[],'aubergine'],
+['Zucchini','Кабачок, цукини','veg','l','1/3 cup (65 g); fructans above that','1/3 стакана (65 г); больше содержит фруктаны',['fruc'],'courgette'],
+['Bell pepper','Сладкий перец','veg','l','','',[],'capsicum болгарский'],['Tomato','Помидор','veg','l','','',[],'томат'],['Cherry tomatoes','Помидоры черри','veg','l','About 5','Около 5 штук',[]],
+['Broccoli heads','Соцветия брокколи','veg','l','3/4 cup','3/4 стакана',[]],['Green beans','Стручковая фасоль','veg','l','About 15 beans; sorbitol above that','Около 15 стручков; больше содержит сорбит',['sor']],
+['Cabbage, green or red','Капуста белокочанная или краснокочанная','veg','l','3/4 cup','3/4 стакана',[]],['Oyster mushrooms','Вешенки','veg','l','1 cup','1 стакан',[],'грибы'],
+['Bean sprouts','Ростки маша','veg','l','','',[]],['Parsnip','Пастернак','veg','l','','',[]],['Turnip','Репа','veg','l','','',[]],
+['Spring onion, green tops','Зелёный лук, перья','veg','l','Green part only','Только зелёная часть',[],'scallion green onion'],['Leek leaves','Листья порея','veg','l','Green part only','Только зелёная часть',[]],
+['Chives','Шнитт-лук','veg','l','','',[]],['Ginger','Имбирь','veg','l','','',[]],['Olives','Оливки и маслины','veg','l','','',[]],['Radish','Редис','veg','l','','',[]],
+['Kabocha squash','Тыква кабоча','veg','l','','',[],'japanese pumpkin японская'],
+['Sweet potato','Батат','veg','m','Low at 1/2 cup (75 g)','Не более 1/2 стакана (75 г)',['man'],'kumara'],['Celery','Сельдерей черешковый','veg','m','Low at about a quarter stalk','Не более четверти стебля',['man']],
+['Sweet corn','Сладкая кукуруза','veg','m','Low at 1/2 cob','Не более 1/2 початка',['sor']],['Butternut squash','Мускатная тыква','veg','m','Low at about 1/4 cup','Не более 1/4 стакана',['gos','man'],'pumpkin'],
+['Brussels sprouts','Брюссельская капуста','veg','m','Low at 2 sprouts','Не более 2 кочанчиков',['fruc']],['Beetroot','Свёкла','veg','m','Low at 2 slices','Не более 2 ломтиков',['fruc','gos'],'beets'],
+['Snow peas','Горох в стручках','veg','m','Low at 5 pods','Не более 5 стручков',['fruc','man'],'mangetout сахарный'],['Broccoli stalks','Стебли брокколи','veg','m','Keep to small serves','Только маленькими порциями',['fru']],
+['Savoy cabbage','Савойская капуста','veg','m','Low at 1/2 cup','Не более 1/2 стакана',['fruc']],
+['Garlic','Чеснок','veg','h','Use garlic-infused oil instead','Замените маслом, настоянным на чесноке',['fruc']],['Onion','Репчатый лук','veg','h','All colours, raw or cooked','Любой, сырой или приготовленный',['fruc']],
+['Shallots','Лук-шалот','veg','h','','',['fruc']],['Leek bulb','Порей, белая часть','veg','h','The white part','Белая луковица',['fruc']],
+['Spring onion, white bulb','Зелёный лук, белая луковица','veg','h','','',['fruc'],'scallion green onion'],['Asparagus','Спаржа','veg','h','','',['fru','fruc']],
+['Cauliflower','Цветная капуста','veg','h','','',['man']],['Button mushrooms','Шампиньоны','veg','h','Also portobello','А также портобелло',['man'],'mushroom грибы'],
+['Globe artichoke','Артишок','veg','h','','',['fruc']],['Jerusalem artichoke','Топинамбур','veg','h','','',['fruc'],'sunchoke'],
+['Orange','Апельсин','fruit','l','1 medium','1 средний',[]],['Mandarin','Мандарин','fruit','l','','',[],'clementine tangerine клементин'],['Strawberries','Клубника','fruit','l','5 medium','5 средних ягод',[]],
+['Raspberries','Малина','fruit','l','30 berries','30 ягод',[]],['Blueberries','Голубика','fruit','l','','',[],'черника'],['Kiwi fruit','Киви','fruit','l','2 small','2 маленьких',[]],
+['Firm banana','Недозрелый банан','fruit','l','1 medium, still a little green','1 средний, ещё слегка зелёный',[]],['Pineapple','Ананас','fruit','l','1 cup','1 стакан',[]],
+['Cantaloupe','Дыня канталупа','fruit','l','3/4 cup','3/4 стакана',[],'rockmelon melon'],['Papaya','Папайя','fruit','l','','',[],'pawpaw'],['Grapes','Виноград','fruit','l','','',[]],
+['Passion fruit','Маракуйя','fruit','l','','',[],'passionfruit'],['Dragon fruit','Питахайя','fruit','l','','',[],'pitaya драконий'],['Lemon and lime','Лимон и лайм','fruit','l','','',[]],['Rhubarb','Ревень','fruit','l','','',[]],
+['Ripe banana','Спелый банан','fruit','m','Low at 1/3 medium','Не более 1/3 среднего',['fruc']],['Avocado','Авокадо','fruit','m','Low at about 30 g (2 tbsp)','Не более 30 г (2 ст. л.)',['sor']],
+['Cherries','Черешня','fruit','m','Low at 3 cherries','Не более 3 ягод',['fru','sor'],'вишня'],
+['Apple','Яблоко','fruit','h','','',['fru','sor']],['Pear','Груша','fruit','h','','',['fru','sor']],['Mango','Манго','fruit','h','','',['fru']],['Watermelon','Арбуз','fruit','h','','',['fru','fruc','man']],
+['Peach and nectarine','Персик и нектарин','fruit','h','','',['sor']],['Plum and prune','Слива и чернослив','fruit','h','','',['sor']],['Apricot','Абрикос','fruit','h','','',['sor'],'курага'],
+['Blackberries','Ежевика','fruit','h','','',['sor']],['Fresh figs','Свежий инжир','fruit','h','','',['fruc']],['Dates','Финики','fruit','h','','',['fruc']],['Lychee','Личи','fruit','h','','',['sor']],
+['Rice','Рис','grain','l','White, brown, basmati, jasmine','Белый, бурый, басмати, жасмин',[]],['Rolled oats','Овсяные хлопья','grain','l','1/2 cup uncooked','1/2 стакана сухих',[],'porridge oatmeal овсянка каша'],
+['Quinoa','Киноа','grain','l','','',[]],['Polenta','Полента, кукурузная крупа','grain','l','','',[],'cornmeal grits'],['Buckwheat','Гречка','grain','l','','',[],'kasha гречневая'],
+['Millet','Пшено','grain','l','','',[]],['Rice noodles','Рисовая лапша','grain','l','','',[],'vermicelli фунчоза'],['Corn tortillas','Кукурузные тортильи','grain','l','','',[],'лепёшки'],
+['Gluten-free bread','Безглютеновый хлеб','grain','l','Check for inulin or legume flour','Проверьте, нет ли инулина или муки из бобовых',[]],['Gluten-free pasta','Безглютеновые макароны','grain','l','','',[]],
+['Sourdough, wheat or spelt','Хлеб на закваске, пшеничный или из спельты','grain','l','2 slices, traditional slow-fermented','2 ломтика, традиционная долгая ферментация',[]],
+['Rice cakes','Рисовые хлебцы','grain','l','','',[]],['Popcorn','Попкорн','grain','l','Plain','Без добавок',[]],
+['Wheat pasta','Пшеничные макароны','grain','m','Low at 1/2 cup cooked','Не более 1/2 стакана готовых',['fruc'],'spaghetti noodles спагетти паста'],
+['Wheat bread','Пшеничный хлеб','grain','h','White and wholemeal','Белый и цельнозерновой',['fruc'],'батон'],['Rye bread','Ржаной хлеб','grain','h','','',['fruc'],'бородинский'],
+['Barley','Ячмень и перловка','grain','h','','',['fruc','gos']],['Couscous','Кускус','grain','h','','',['fruc'],'манка булгур'],
+['Wheat crackers and biscuits','Пшеничные крекеры и печенье','grain','h','','',['fruc'],'cookies'],['Wheat breakfast cereals','Пшеничные сухие завтраки','grain','h','Also muesli with dried fruit','А также мюсли с сухофруктами',['fruc']],
+['Firm tofu','Твёрдый тофу','leg','l','Pressing drains most GOS away','При прессовании большая часть ГОС уходит',[]],['Tempeh','Темпе','leg','l','','',[]],['Edamame','Эдамаме','leg','l','','',[]],
+['Canned lentils','Консервированная чечевица','leg','m','Low at about 1/4 cup, rinsed','Не более 1/4 стакана, промытой',['gos']],
+['Canned chickpeas','Консервированный нут','leg','m','Low at 1/4 cup, rinsed','Не более 1/4 стакана, промытого',['gos'],'garbanzo'],
+['Kidney beans','Красная фасоль','leg','h','','',['gos']],['Black beans','Чёрная фасоль','leg','h','','',['gos']],['Baked beans','Фасоль в томатном соусе','leg','h','','',['gos','fruc']],
+['Split peas','Колотый горох','leg','h','','',['gos']],['Lentils and chickpeas, from dried','Чечевица и нут, сваренные из сухих','leg','h','Canned and rinsed hold less GOS','В консервированных промытых ГОС меньше',['gos'],'dal дал'],
+['Silken tofu','Мягкий шёлковый тофу','leg','h','','',['gos','fruc']],['Hummus','Хумус','leg','h','Chickpeas plus garlic','Нут плюс чеснок',['gos','fruc']],
+['Lactose-free milk','Безлактозное молоко','dairy','l','','',[]],['Lactose-free yogurt','Безлактозный йогурт','dairy','l','','',[]],
+['Hard cheese','Твёрдый сыр','dairy','l','Cheddar, parmesan, swiss','Чеддер, пармезан, швейцарский',[]],['Brie and camembert','Бри и камамбер','dairy','l','','',[]],
+['Feta','Фета','dairy','l','','',[],'брынза'],['Mozzarella','Моцарелла','dairy','l','','',[]],['Butter','Сливочное масло','dairy','l','','',[]],['Cream cheese','Сливочный сыр','dairy','l','2 tbsp','2 ст. л.',[],'творожный'],
+['Almond milk','Миндальное молоко','dairy','l','1 cup','1 стакан',[]],['Soy milk from soy protein','Соевое молоко из соевого белка','dairy','l','Check the label says soy protein','В составе должен быть соевый белок',[]],
+['Rice milk','Рисовое молоко','dairy','l','','',[]],
+["Cow's milk",'Коровье молоко','dairy','h','','',['lac']],["Goat's and sheep's milk",'Козье и овечье молоко','dairy','h','','',['lac']],
+['Regular yogurt','Обычный йогурт','dairy','h','','',['lac'],'yoghurt кефир'],['Ice cream','Мороженое','dairy','h','','',['lac']],['Ricotta','Рикотта','dairy','h','','',['lac']],
+['Cottage cheese','Творог','dairy','h','','',['lac'],'зернёный'],['Custard','Заварной крем','dairy','h','','',['lac']],['Condensed and evaporated milk','Сгущённое молоко','dairy','h','','',['lac'],'сгущёнка'],
+['Soy milk from whole soybeans','Соевое молоко из цельных бобов','dairy','h','','',['gos']],
+['Beef, lamb and pork','Говядина, баранина, свинина','protein','l','Plain, unmarinated','Без маринада и приправ',[],'meat steak mince мясо фарш'],
+['Chicken and turkey','Курица и индейка','protein','l','Plain, unmarinated','Без маринада и приправ',[]],['Fish and seafood','Рыба и морепродукты','protein','l','','',[],'salmon tuna prawns shrimp лосось креветки'],
+['Eggs','Яйца','protein','l','','',[]],
+['Sausages and marinated meats','Колбасы, сосиски, маринованное мясо','protein','h','Often contain onion, garlic or wheat; read the label','Часто содержат лук, чеснок или пшеницу; читайте состав',['fruc'],'bacon ham бекон ветчина'],
+['Crumbed or battered fish','Рыба в панировке или кляре','protein','h','Wheat coating','Пшеничная панировка',['fruc']],
+['Peanuts','Арахис','nuts','l','32 nuts','32 ореха',[]],['Peanut butter','Арахисовая паста','nuts','l','2 tbsp','2 ст. л.',[]],['Macadamias','Макадамия','nuts','l','20 nuts','20 орехов',[]],
+['Walnuts','Грецкие орехи','nuts','l','10 halves','10 половинок',[]],['Pecans','Пекан','nuts','l','10 halves','10 половинок',[]],['Pine nuts','Кедровые орехи','nuts','l','1 tbsp','1 ст. л.',[]],
+['Brazil nuts','Бразильский орех','nuts','l','','',[]],['Hazelnuts','Фундук','nuts','l','10 nuts','10 орехов',[]],['Pumpkin seeds','Тыквенные семечки','nuts','l','2 tbsp','2 ст. л.',[],'pepitas'],
+['Chia seeds','Семена чиа','nuts','l','2 tbsp','2 ст. л.',[]],['Sesame seeds','Кунжут','nuts','l','','',[]],['Sunflower seeds','Подсолнечные семечки','nuts','l','','',[]],
+['Almonds','Миндаль','nuts','m','Low at 10 nuts','Не более 10 орехов',['gos']],['Cashews','Кешью','nuts','h','','',['gos','fruc']],['Pistachios','Фисташки','nuts','h','','',['gos','fruc']],
+['Table sugar','Сахар','sweet','l','','',[],'sucrose сахароза'],['Maple syrup','Кленовый сироп','sweet','l','2 tbsp','2 ст. л.',[]],['Rice malt syrup','Рисовый солодовый сироп','sweet','l','','',[],'brown rice syrup'],
+['Dark chocolate','Тёмный шоколад','sweet','l','30 g','30 г',[],'горький'],['Stevia','Стевия','sweet','l','','',[]],['Glucose and dextrose','Глюкоза и декстроза','sweet','l','','',[]],
+['Milk chocolate','Молочный шоколад','sweet','m','Low at about 20 g','Не более 20 г',['lac']],
+['Honey','Мёд','sweet','h','','',['fru']],['Agave syrup','Сироп агавы','sweet','h','','',['fru']],['High-fructose corn syrup','Глюкозно-фруктозный сироп','sweet','h','','',['fru'],'hfcs'],
+['Sorbitol (420)','Сорбит (E420)','sweet','h','Sugar-free gum and mints','Жвачка и леденцы без сахара',['sor']],['Mannitol (421)','Маннит (E421)','sweet','h','','',['man']],
+['Xylitol, maltitol, isomalt','Ксилит, мальтит, изомальт','sweet','h','Numbers 967, 965, 953','E967, E965, E953',['pol']],
+['Inulin and chicory root','Инулин и корень цикория','sweet','h','Added fibre in bars and yogurts','Добавленная клетчатка в батончиках и йогуртах',['fruc'],'fos фос'],
+['Water and sparkling water','Вода, в том числе газированная','drink','l','','',[]],['Coffee, black','Чёрный кофе','drink','l','','',[],'espresso эспрессо'],
+['Black tea, weak','Чёрный чай, некрепкий','drink','l','','',[]],['Green tea','Зелёный чай','drink','l','','',[]],['Peppermint tea','Мятный чай','drink','l','','',[]],
+['Beer','Пиво','drink','l','1 can','1 банка',[]],['Red or white wine','Красное или белое вино','drink','l','1 glass','1 бокал',[]],['Gin, vodka, whisky','Джин, водка, виски','drink','l','1 shot','1 рюмка (30 мл)',[]],
+['Cranberry juice','Клюквенный сок','drink','l','','',[],'морс'],
+['Apple and pear juice','Яблочный и грушевый сок','drink','h','','',['fru','sor']],['Chamomile tea','Ромашковый чай','drink','h','','',['fruc']],['Fennel tea','Фенхелевый чай','drink','h','','',['fruc']],
+['Chai tea, strong','Чай масала, крепкий','drink','h','','',['fruc']],['Rum','Ром','drink','h','','',['fru']],['Dessert wine','Десертное вино','drink','h','','',['fru']],
+['Soft drinks with HFCS','Газировка с глюкозно-фруктозным сиропом','drink','h','','',['fru'],'soda лимонад'],
+['Garlic-infused oil','Масло, настоянное на чесноке','flavour','l','','',[]],['Olive and other oils','Оливковое и другие масла','flavour','l','','',[]],
+['Soy sauce','Соевый соус','flavour','l','2 tbsp','2 ст. л.',[],'tamari тамари'],['Fish sauce','Рыбный соус','flavour','l','','',[]],
+['Mayonnaise','Майонез','flavour','l','Check for garlic','Проверьте, нет ли чеснока',[]],['Mustard','Горчица','flavour','l','','',[]],['Most vinegars','Большинство видов уксуса','flavour','l','','',[]],
+['Fresh herbs','Свежая зелень','flavour','l','Basil, parsley, coriander, mint, thyme','Базилик, петрушка, кинза, мята, тимьян',[],'cilantro'],
+['Most dried spices','Большинство сухих специй','flavour','l','Cumin, paprika, turmeric, cinnamon','Зира, паприка, куркума, корица',[]],
+['Asafoetida','Асафетида','flavour','l','A pinch; pick a wheat-free one','Щепотка; выбирайте без пшеничной муки',[],'hing хинг'],['Tahini','Тахини','flavour','l','1 tbsp','1 ст. л.',[]],
+['Ketchup','Кетчуп','flavour','l','1 tbsp','1 ст. л.',[],'tomato sauce'],['Miso paste','Паста мисо','flavour','l','','',[]],
+['Garlic powder and garlic salt','Чесночный порошок и чесночная соль','flavour','h','','',['fruc']],['Onion powder','Луковый порошок','flavour','h','','',['fruc']],
+['Stock cubes and bouillon','Бульонные кубики и бульоны','flavour','h','Most contain onion or garlic','Обычно содержат лук или чеснок',['fruc'],'broth'],
+['Gravy and sauce mixes','Сухие смеси для соусов','flavour','h','','',['fruc']],['Pesto','Песто','flavour','h','Made with garlic','Готовится с чесноком',['fruc']]
+];
+const SW={en:[
+['Garlic','Garlic-infused oil, garlic chives','Fructans dissolve in water, not oil, so the flavour comes through without them. Strain out any pieces.'],
+['Onion','Green tops of spring onion or leek, chives, a pinch of asafoetida','The fructans sit in the white bulb; the green parts are low.'],
+['Wheat bread','Traditional sourdough (wheat or spelt), gluten-free bread','Long fermentation breaks down much of the fructans.'],
+['Wheat pasta','Rice or corn pasta, rice noodles, or 1/2 cup cooked wheat pasta','A small serve of wheat pasta stays under the threshold.'],
+['Milk, yogurt, ice cream','Lactose-free versions, almond milk, soy milk made from soy protein','Lactose-free products have the lactase enzyme added, so the sugar is already split.'],
+['Honey, agave','Maple syrup, rice malt syrup, table sugar','These carry no excess fructose: glucose comes with it and helps it absorb.'],
+['Apple, pear, mango','Orange, kiwi, strawberries, pineapple, firm banana','Low fruit, spread across the day rather than in one sitting.'],
+['Cashews, pistachios','Peanuts, macadamias, walnuts, pecans','Low at a handful.'],
+['Button mushrooms','Oyster mushrooms','Different mushrooms carry very different amounts of mannitol.'],
+['Stock cubes','Low FODMAP stock, or homemade stock without onion and garlic','Most supermarket stock is built on onion and garlic.'],
+['Bean or chickpea dishes','Firm tofu, tempeh, or 1/4 cup rinsed canned chickpeas','GOS leach into the canning liquid, so rinsing drains them away.']],
+ru:[
+['Чеснок','Масло, настоянное на чесноке, лук-джусай','Фруктаны растворяются в воде, а не в масле, поэтому вкус переходит без них. Кусочки чеснока процедите.'],
+['Лук','Зелёные части зелёного лука или порея, шнитт-лук, щепотка асафетиды','Фруктаны сосредоточены в белой луковице, а зелёные части бедны FODMAP.'],
+['Пшеничный хлеб','Хлеб на закваске традиционной выпечки (пшеничный или из спельты), безглютеновый хлеб','Долгая ферментация расщепляет большую часть фруктанов.'],
+['Пшеничные макароны','Рисовые или кукурузные макароны, рисовая лапша или 1/2 стакана готовых пшеничных макарон','Небольшая порция пшеничных макарон не превышает порог.'],
+['Молоко, йогурт, мороженое','Безлактозные версии, миндальное молоко, соевое молоко из соевого белка','В безлактозные продукты добавлен фермент лактаза, так что сахар уже расщеплён.'],
+['Мёд, агава','Кленовый сироп, рисовый солодовый сироп, обычный сахар','В них нет избытка фруктозы: вместе с ней идёт глюкоза, которая помогает её усвоить.'],
+['Яблоки, груши, манго','Апельсин, киви, клубника, ананас, недозрелый банан','Фрукты с низким FODMAP, распределённые на весь день, а не съеденные за раз.'],
+['Кешью, фисташки','Арахис, макадамия, грецкие орехи, пекан','Безопасны в пределах горсти.'],
+['Шампиньоны','Вешенки','Количество маннита в разных грибах сильно отличается.'],
+['Бульонные кубики','Бульон с низким FODMAP или домашний бульон без лука и чеснока','Большинство магазинных бульонов готовят на луке и чесноке.'],
+['Блюда из фасоли и нута','Твёрдый тофу, темпе или 1/4 стакана промытого консервированного нута','ГОС переходят в жидкость консервов, поэтому промывание их смывает.']]};
+// [key, group en, group ru, food en, food ru, day1..3 en, day1..3 ru]
+const TR=[
+['fw','Fructans (wheat)','Фруктаны (пшеница)','Wheat bread','Пшеничный хлеб',['1 slice','2 slices','3 slices'],['1 ломтик','2 ломтика','3 ломтика']],
+['fg','Fructans (garlic)','Фруктаны (чеснок)','Garlic','Чеснок',['1/4 clove','1/2 clove','1 clove'],['1/4 зубчика','1/2 зубчика','1 зубчик']],
+['fo','Fructans (onion)','Фруктаны (лук)','Onion, cooked','Лук, приготовленный',['1 tbsp','2 tbsp','1/4 cup'],['1 ст. л.','2 ст. л.','1/4 стакана']],
+['gos','GOS','ГОС','Canned kidney beans','Консервированная красная фасоль',['1/4 cup','1/2 cup','3/4 cup'],['1/4 стакана','1/2 стакана','3/4 стакана']],
+['lac','Lactose','Лактоза',"Cow's milk",'Коровье молоко',['1/2 cup','1 cup','1 1/2 cups'],['1/2 стакана','1 стакан','1,5 стакана']],
+['fru','Excess fructose','Избыток фруктозы','Honey','Мёд',['1 tsp','2 tsp','1 tbsp'],['1 ч. л.','2 ч. л.','1 ст. л.']],
+['sor','Sorbitol','Сорбит','Avocado','Авокадо',['1/4','1/2','3/4'],['1/4','1/2','3/4']],
+['man','Mannitol','Маннит','Button mushrooms','Шампиньоны',['1/2 cup','1 cup','1 1/2 cups'],['1/2 стакана','1 стакан','1,5 стакана']]
+];
+const RES={en:[['','Not tested yet'],['ok','Tolerated'],['some','Some symptoms'],['trig','Trigger']],ru:[['','Ещё не проверено'],['ok','Переносится'],['some','Есть симптомы'],['trig','Триггер']]};
+const LB={en:[
+['Fructans',['Inulin','Chicory root','FOS','Wheat, rye or barley flour','Onion powder','Garlic powder','Dehydrated vegetables']],
+['GOS',['Chickpea flour','Soy flour','Lentil and pea flour','Legume protein']],
+['Excess fructose',['Honey','Agave','Fructose','High-fructose corn syrup','Fruit juice concentrate']],
+['Lactose',['Milk','Milk solids','Skim milk powder','Whey','Lactose']],
+['Polyols',['Sorbitol (420)','Mannitol (421)','Maltitol (965)','Isomalt (953)','Xylitol (967)'],'Common in sugar-free gum, mints and diet products.']],
+ru:[
+['Фруктаны',['Инулин','Корень цикория','ФОС','Пшеничная, ржаная или ячменная мука','Луковый порошок','Чесночный порошок','Сушёные овощи']],
+['ГОС',['Нутовая мука','Соевая мука','Чечевичная и гороховая мука','Белок бобовых']],
+['Избыток фруктозы',['Мёд','Агава','Фруктоза','Глюкозно-фруктозный сироп','Концентрат фруктового сока']],
+['Лактоза',['Молоко','Сухие молочные вещества','Сухое обезжиренное молоко','Сыворотка','Лактоза']],
+['Полиолы',['Сорбит (E420)','Маннит (E421)','Мальтит (E965)','Изомальт (E953)','Ксилит (E967)'],'Часто встречаются в жвачке и леденцах без сахара и в диетических продуктах.']]};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N} ]/gu,' ');
+const plu=(n,a)=>{const d=n%10,h=n%100;return d===1&&h!==11?a[0]:d>=2&&d<=4&&(h<12||h>14)?a[1]:a[2];};
+const st={q:'',cat:'all',s:'all',g:null};
+let lang='en';
+try{const s=localStorage.getItem('fodmap-lang');lang=s==='ru'||s==='en'?s:((navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en');}catch(e){}
+const t=k=>TX[lang][k];
+const ru=()=>lang==='ru';
+const foods=n=>ru()?`${n} ${plu(n,['продукт','продукта','продуктов'])}`:`${n} ${n===1?'food':'foods'}`;
+const HAY=F.map(f=>norm(f[0]+' '+f[1]+' '+(f[7]||'')));
+
+const li=f=>{const sv=ru()?f[5]:f[4];return `<li><b>${esc(ru()?f[1]:f[0])}</b>${sv?`<span class="sv">${esc(sv)}</span>`:''}${f[3]!=='l'&&f[6].length?`<span class="gs">${f[6].map(g=>GL[lang][g]).join(', ')}</span>`:''}</li>`;};
+const SK={l:'lvlL',m:'lvlM',h:'lvlH'};
+const col=(s,items)=>`<div class="col ${s}"><h4><span>${t(SK[s])}</span><span>${items.length}</span></h4>${items.length?`<ul>${items.map(li).join('')}</ul>`:`<p class="none">${t('none')}</p>`}</div>`;
+
+function render(){
+  const q=norm(st.q).trim();
+  const list=F.filter((f,i)=>(st.cat==='all'||f[2]===st.cat)&&(st.s==='all'||f[3]===st.s)&&(!st.g||f[6].some(g=>GRP[st.g].includes(g)))&&(!q||HAY[i].includes(q)));
+  const sts=st.s==='all'?['l','m','h']:[st.s];
+  $('count').textContent=list.length===F.length?foods(F.length):(ru()?`${list.length} из ${F.length} продуктов`:`${list.length} of ${F.length} foods`);
+  $('gwrap').innerHTML=st.g?`<button class="gchip" id="gclear" type="button">${ru()?'Только':'Only'} ${GN[lang][st.g]} ×</button>`:'';
+  if(st.g)$('gclear').onclick=()=>setG(null);
+  $('reset').hidden=!(st.q||st.cat!=='all'||st.s!=='all'||st.g);
+  if(!list.length){
+    const qq=q?(ru()?` «${esc(st.q)}»`:` “${esc(st.q)}”`):'';
+    $('out').innerHTML=`<div class="empty"><p>${ru()?`Ничего не найдено${qq ? ' по запросу'+qq : ''} с этими фильтрами.`:`No foods match${qq} with these filters.`}</p><button class="linkbtn" type="button" id="empty-reset">${t('reset')}</button></div>`;
+    $('empty-reset').onclick=reset;return;
+  }
+  $('out').innerHTML=CATS.map(c=>{
+    const items=list.filter(f=>f[2]===c[0]);
+    if(!items.length)return '';
+    const show=q||st.g?sts.filter(s=>items.some(f=>f[3]===s)):sts;
+    return `<section class="cat"><h3>${esc(ru()?c[2]:c[1])}</h3><div class="cols n${show.length}">${show.map(s=>col(s,items.filter(f=>f[3]===s))).join('')}</div></section>`;
+  }).join('');
+}
+function setG(g){st.g=g;for(const k in GRP)$('g'+k).setAttribute('aria-pressed',String(k===g));render();}
+function setS(s){st.s=s;document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===s)));render();}
+function reset(){st.q='';st.cat='all';$('q').value='';$('cat').value='all';st.g=null;for(const k in GRP)$('g'+k).setAttribute('aria-pressed','false');setS('all');}
+
+let TK={};
+try{TK=JSON.parse(localStorage.getItem('fodmap-reintro')||'{}')||{};}catch(e){TK={};}
+const save=()=>{try{localStorage.setItem('fodmap-reintro',JSON.stringify(TK));}catch(e){}};
+function prog(){const d=TR.filter(r=>TK[r[0]]&&TK[r[0]].r).length;$('prog').textContent=ru()?`Пройдено проверок: ${d} из ${TR.length}.`:`${d} of ${TR.length} challenges done.`;}
+function renderT(){
+  const R=ru();
+  $('trackb').innerHTML=TR.map(r=>{
+    const k=r[0],g=R?r[2]:r[1],food=R?r[4]:r[3],d=R?r[6]:r[5];
+    const v=(TK[k]&&TK[k].r)||'',n=(TK[k]&&TK[k].n)||'';
+    return `<tr><td data-l="${t('thG')}"><b>${esc(g)}</b></td><td data-l="${t('thF')}">${esc(food)}</td>${d.map((x,i)=>`<td class="dose" data-l="${t('thD'+(i+1))}">${esc(x)}</td>`).join('')}<td data-l="${t('thR')}"><select id="r-${k}" data-k="${k}" class="${v?'res-'+v:''}" aria-label="${esc(t('thR')+': '+g)}">${RES[lang].map(([rv,rl])=>`<option value="${rv}"${rv===v?' selected':''}>${rl}</option>`).join('')}</select></td><td data-l="${t('thN')}"><input id="n-${k}" data-k="${k}" type="text" value="${esc(n)}" placeholder="${esc(t('notesP'))}" aria-label="${esc(t('thN')+': '+g)}"></td></tr>`;
+  }).join('');
+  prog();
+}
+$('trackb').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||e.target.tagName!=='SELECT')return;TK[k]=Object.assign({},TK[k],{r:e.target.value});e.target.className=e.target.value?'res-'+e.target.value:'';save();prog();});
+$('trackb').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||e.target.tagName!=='INPUT')return;TK[k]=Object.assign({},TK[k],{n:e.target.value});save();});
+let armed=null;
+$('tclear').addEventListener('click',()=>{
+  const b=$('tclear');
+  if(!armed){b.textContent=t('tagain');armed=setTimeout(()=>{armed=null;b.textContent=t('tclear');},3000);return;}
+  clearTimeout(armed);armed=null;b.textContent=t('tclear');TK={};save();renderT();
+});
+
+function setLang(l){
+  lang=l;
+  try{localStorage.setItem('fodmap-lang',l);}catch(e){}
+  document.documentElement.lang=l;
+  document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=t(el.dataset.t);});
+  document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=t(el.dataset.tp);});
+  document.querySelectorAll('[data-ta]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ta));});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  $('cat').innerHTML=`<option value="all">${t('catAll')}</option>`+CATS.map(c=>`<option value="${c[0]}">${esc(l==='ru'?c[2]:c[1])}</option>`).join('');
+  $('cat').value=st.cat;
+  for(const k in GRP){const n=F.filter(f=>f[3]!=='l'&&f[6].some(g=>GRP[k].includes(g))).length;$('c'+k).textContent=l==='ru'?`Ограничить или заменить: ${n}`:`${n} foods to limit or swap`;}
+  $('swapb').innerHTML=SW[l].map(r=>`<tr><td data-l="${t('thI')}">${esc(r[0])}</td><td data-l="${t('thT')}">${esc(r[1])}</td><td data-l="${t('thW')}">${esc(r[2])}</td></tr>`).join('');
+  $('labb').innerHTML=LB[l].map(r=>`<div class="card"><h3>${esc(r[0])}</h3><div>${r[1].map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>${r[2]?`<p>${esc(r[2])}</p>`:''}</div>`).join('');
+  if(armed){clearTimeout(armed);armed=null;}
+  render();
+  renderT();
+}
+
+$('q').addEventListener('input',e=>{st.q=e.target.value;render();});
+$('cat').addEventListener('change',e=>{st.cat=e.target.value;render();});
+document.querySelectorAll('.lv button').forEach(b=>b.addEventListener('click',()=>setS(b.dataset.s)));
+document.querySelectorAll('button.t').forEach(b=>b.addEventListener('click',()=>setG(st.g===b.dataset.g?null:b.dataset.g)));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+$('reset').addEventListener('click',reset);
+
+setLang(lang);
+}
+</script>
+</body>
+</html>
